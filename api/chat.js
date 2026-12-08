@@ -46,7 +46,7 @@ SKILLS
 
 PROJECTS
 - Inventory Management System: a Python program to track and manage items, quantities and inventory data.
-- Personal Portfolio (this website): built with plain HTML, CSS and JavaScript, deployed on Vercel. Has a light/dark theme, an interactive ASCII portrait, a notes page, and a printable resume page (/resume).
+- Personal Portfolio (this website): built with plain HTML, CSS and JavaScript, deployed on Vercel. Has a light/dark theme, an interactive ASCII portrait, and a printable resume page (/resume).
 
 CONTACT
 - Email: johnpaullaurio0295@gmail.com
