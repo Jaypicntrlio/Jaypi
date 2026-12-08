@@ -132,7 +132,7 @@ module.exports = async function handler(req, res) {
     return send(res, 429, { error: 'You\'ve reached the limit of 20 messages per hour. Please try again later, or email johnpaullaurio0295@gmail.com.' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GEMINI_KEY;
   if (!apiKey) {
     return send(res, 503, { error: 'The chat isn\'t set up yet. Please email johnpaullaurio0295@gmail.com.' });
   }
