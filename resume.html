@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume — John Paul C. Laurio</title>
+  <meta name="description"
+    content="Resume of John Paul C. Laurio (Jaypi), 2nd-year BS Information Technology student at Batangas State University — Alangilan Campus.">
+  <meta name="author" content="John Paul C. Laurio">
+  <link rel="canonical" href="https://jaypi.vercel.app/resume">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Resume — John Paul C. Laurio">
+  <meta property="og:description"
+    content="Resume of John Paul C. Laurio (Jaypi), 2nd-year BS Information Technology student at Batangas State University — Alangilan Campus.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jaypi.vercel.app/me.jpg">
+  <meta property="og:url" content="https://jaypi.vercel.app/resume">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.css">
+
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+      var theme = saved === 'light' || saved === 'dark' ? saved
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    })();
+  </script>
+
+  <style>
+    .resume-page {
+      padding: calc(var(--nav-height) + 48px) 0 80px;
+    }
+
+    .resume-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .resume-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .resume-back:hover {
+      color: var(--accent);
+    }
+
+    .resume-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 48px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .resume-head {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+
+    .resume-name {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      margin-bottom: 8px;
+    }
+
+    .resume-role {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .resume-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      list-style: none;
+    }
+
+    .resume-contact a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .resume-contact a:hover {
+      color: var(--accent);
+    }
+
+    .resume-block + .resume-block {
+      margin-top: 28px;
+    }
+
+    .resume-heading {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resume-summary {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .resume-item + .resume-item {
+      margin-top: 16px;
+    }
+
+    .resume-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .resume-item-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .resume-item-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .resume-item-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .resume-list {
+      margin-top: 8px;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .resume-list li + li {
+      margin-top: 4px;
+    }
+
+    .resume-skills-grid {
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .resume-skills-row strong {
+      color: var(--text-primary);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .resume-sheet {
+        padding: 28px 20px;
+      }
+    }
+
+    @media print {
+      nav,
+      footer,
+      .back-to-top,
+      .resume-toolbar {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #121316 !important;
+      }
+
+      .resume-page {
+        padding: 0 !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+
+      .resume-sheet {
+        border: none !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .resume-name,
+      .resume-item-title,
+      .resume-skills-row strong {
+        color: #121316 !important;
+      }
+
+      .resume-role,
+      .resume-heading {
+        color: #5f4900 !important;
+      }
+
+      .resume-summary,
+      .resume-contact,
+      .resume-contact a,
+      .resume-list,
+      .resume-item-sub,
+      .resume-item-date {
+        color: #333333 !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="/" class="nav-brand" aria-label="John Paul Laurio, home"><span class="nav-brand-first">John Paul</span> <span class="nav-brand-last">Laurio</span></a>
+      <div class="nav-actions">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/#about"><span class="nav-text">About</span></a></li>
+          <li><a href="/#education"><span class="nav-text">Education</span></a></li>
+          <li><a href="/#experience"><span class="nav-text">Experience</span></a></li>
+          <li><a href="/#skills"><span class="nav-text">Skills</span></a></li>
+          <li><a href="/#projects"><span class="nav-text">Projects</span></a></li>
+          <li><a href="/learning.html"><span class="nav-text">Learning</span></a></li>
+          <li><a href="/#contact"><span class="nav-text">Contact</span></a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"
+          aria-controls="navLinks">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="resume-page">
+    <div class="container">
+      <div class="resume-toolbar">
+        <a href="/" class="resume-back">
+          <span aria-hidden="true">←</span>
+          Back to portfolio
+        </a>
+        <button type="button" class="hero-cta" onclick="window.print()">
+          Print / Save as PDF
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+
+      <article class="resume-sheet">
+        <header class="resume-head">
+          <h1 class="resume-name">John Paul C. Laurio</h1>
+          <p class="resume-role">BS Information Technology Student · Early Internship Candidate</p>
+          <ul class="resume-contact">
+            <li>Alangilan, Batangas City, Philippines</li>
+            <li><a href="mailto:johnpaullaurio0295@gmail.com">johnpaullaurio0295@gmail.com</a></li>
+            <li><a href="https://github.com/Jaypicntrlio" target="_blank" rel="noopener noreferrer">github.com/Jaypicntrlio</a></li>
+            <li><a href="https://jaypi.vercel.app" target="_blank" rel="noopener noreferrer">jaypi.vercel.app</a></li>
+          </ul>
+        </header>
+
+        <section class="resume-block">
+          <h2 class="resume-heading">Profile</h2>
+          <p class="resume-summary">
+            2nd-year Bachelor of Science in Information Technology student at Batangas State University — Alangilan Campus,
+            focused on Python, PHP, and web development. Seeking an early IT or software engineering internship to contribute
+            to real-world projects, collaborate with experienced engineers, and strengthen full-stack fundamentals.
+          </p>
+        </section>
+
+        <section class="resume-block">
+          <h2 class="resume-heading">Education</h2>
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <h3 class="resume-item-title">Bachelor of Science in Information Technology</h3>
+              <span class="resume-item-date">2024 — Present</span>
+            </div>
+            <p class="resume-item-sub">Batangas State University — Alangilan Campus</p>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <h3 class="resume-item-title">Bachelor of Science in Information Systems</h3>
+              <span class="resume-item-date">2022 — 2024</span>
+            </div>
+            <p class="resume-item-sub">Governor Mariano E. Villafuerte Community College — Tinambac Campus</p>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <h3 class="resume-item-title">Senior High School — TVL (Electrical Installation &amp; Maintenance)</h3>
+              <span class="resume-item-date">2020 — 2022</span>
+            </div>
+            <p class="resume-item-sub">Don Servillano Platon Memorial National High School</p>
+          </div>
+        </section>
+
+        <section class="resume-block">
+          <h2 class="resume-heading">Projects</h2>
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <h3 class="resume-item-title">Personal Portfolio &amp; AI Assistant</h3>
+              <span class="resume-item-date">HTML · CSS · JavaScript · Vercel</span>
+            </div>
+            <ul class="resume-list">
+              <li>Built a responsive, accessible portfolio from scratch with dark/light theming, an interactive canvas ASCII portrait, and a hash-routed learning notes section.</li>
+              <li>Integrated a rate-limited Vercel serverless endpoint using the Gemini API to answer visitor questions from grounded portfolio context.</li>
+            </ul>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <h3 class="resume-item-title">Inventory Management System</h3>
+              <span class="resume-item-date">Python</span>
+            </div>
+            <ul class="resume-list">
+              <li>Developed a Python-based inventory tracking application to manage item records, stock quantities, and updates.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-block">
+          <h2 class="resume-heading">Experience</h2>
+          <div class="resume-item">
+            <div class="resume-item-top">
+              <h3 class="resume-item-title">Freelance Video Editor</h3>
+              <span class="resume-item-date">2024 — Present</span>
+            </div>
+            <p class="resume-item-sub">CapCut · Small Business Clients</p>
+            <ul class="resume-list">
+              <li>Edited short-form and long-form promotional videos for small businesses, handling pacing, transitions, effects, and color grading.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-block">
+          <h2 class="resume-heading">Technical Skills</h2>
+          <div class="resume-skills-grid">
+            <div class="resume-skills-row"><strong>Languages:</strong> Python, PHP, HTML, CSS, C++</div>
+            <div class="resume-skills-row"><strong>Tools:</strong> Git, GitHub, VS Code, Vercel, CapCut</div>
+            <div class="resume-skills-row"><strong>Currently Learning:</strong> JavaScript, MySQL, React, Java</div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 John Paul C. Laurio
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m5 12 7-7 7 7" />
+      <path d="M12 19V5" />
+    </svg>
+  </button>
+
+  <script src="/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#0d0e10"/>
+  <path d="M0 72H640M0 144H640M0 216H640M0 288H640M160 0V360M320 0V360M480 0V360" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+  <rect x="48" y="42" width="544" height="276" rx="4" fill="#121316" stroke="#ffffff" stroke-opacity="0.14"/>
+  <rect x="48" y="42" width="544" height="34" rx="4" fill="#16171b"/>
+  <circle cx="68" cy="59" r="4" fill="#c9a227"/>
+  <circle cx="82" cy="59" r="4" fill="#82858b" fill-opacity="0.5"/>
+  <circle cx="96" cy="59" r="4" fill="#82858b" fill-opacity="0.5"/>
+  <text x="116" y="63" fill="#a0a3a8" font-family="monospace" font-size="11">inventory_manager.py — Python CLI</text>
+  <text x="72" y="106" fill="#c9a227" font-family="monospace" font-size="11" letter-spacing="2">INVENTORY MANAGEMENT SYSTEM</text>
+  <rect x="72" y="124" width="496" height="28" fill="#181a1f" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="86" y="142" fill="#82858b" font-family="monospace" font-size="11">ID</text>
+  <text x="150" y="142" fill="#82858b" font-family="monospace" font-size="11">ITEM</text>
+  <text x="360" y="142" fill="#82858b" font-family="monospace" font-size="11">QTY</text>
+  <text x="450" y="142" fill="#82858b" font-family="monospace" font-size="11">STATUS</text>
+  <rect x="72" y="156" width="496" height="32" fill="#121316" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="86" y="176" fill="#a0a3a8" font-family="monospace" font-size="11">#001</text>
+  <text x="150" y="176" fill="#f2f2f2" font-family="monospace" font-size="11">USB-C Hub Adapter</text>
+  <text x="360" y="176" fill="#f2f2f2" font-family="monospace" font-size="11">24</text>
+  <text x="450" y="176" fill="#4ade80" font-family="monospace" font-size="11">IN STOCK</text>
+  <rect x="72" y="192" width="496" height="32" fill="#121316" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="86" y="212" fill="#a0a3a8" font-family="monospace" font-size="11">#002</text>
+  <text x="150" y="212" fill="#f2f2f2" font-family="monospace" font-size="11">Mechanical Keyboard</text>
+  <text x="360" y="212" fill="#f2f2f2" font-family="monospace" font-size="11">05</text>
+  <text x="450" y="212" fill="#c9a227" font-family="monospace" font-size="11">LOW STOCK</text>
+  <rect x="72" y="228" width="496" height="32" fill="#121316" stroke="#ffffff" stroke-opacity="0.06"/>
+  <text x="86" y="248" fill="#a0a3a8" font-family="monospace" font-size="11">#003</text>
+  <text x="150" y="248" fill="#f2f2f2" font-family="monospace" font-size="11">HDMI 2.1 Cable</text>
+  <text x="360" y="248" fill="#f2f2f2" font-family="monospace" font-size="11">42</text>
+  <text x="450" y="248" fill="#4ade80" font-family="monospace" font-size="11">IN STOCK</text>
+  <text x="72" y="294" fill="#82858b" font-family="monospace" font-size="11">[1] Add Item  [2] Update Qty  [3] Search  [4] Report</text>
+</svg>
