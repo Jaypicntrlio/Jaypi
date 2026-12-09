@@ -1,0 +1,17 @@
+# Environment variables & secrets (never commit API keys)
+.env
+.env.local
+.env.*.local
+
+# Vercel local CLI files
+.vercel
+
+# Node / dependencies (if used locally)
+node_modules/
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
