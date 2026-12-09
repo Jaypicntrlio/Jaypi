@@ -167,16 +167,16 @@
           </ul>
         </div>
 
-        <!-- Right column: interactive ASCII portrait (script.js, "Hero Portrait") + status card -->
+        <!-- Right column: interactive 3D volumetric point-cloud portrait (portrait3d.js) + status card -->
         <div class="hero-side">
           <div class="portrait" id="portrait" role="button" tabindex="0" aria-pressed="false"
-            aria-label="Portrait of John Paul Laurio drawn in ones and zeros. Press to reveal the photo.">
-            <!-- The real photo sits on top, hidden; a spotlight mask or the reveal shows it -->
+            aria-label="Interactive 3D point-cloud portrait of John Paul Laurio. Move cursor to scatter particles, or press to reveal the original photo.">
+            <!-- WebGL volumetric point cloud + real photo reveal layer -->
             <canvas class="portrait-ascii" aria-hidden="true"></canvas>
-            <img class="portrait-photo" src="me.jpg" alt="" width="600" height="600" decoding="async">
+            <img class="portrait-photo" src="me.jpg?v=4" alt="" width="600" height="600" decoding="async">
             <p class="portrait-hint" aria-hidden="true">
-              <span class="portrait-hint--pointer">Hover to preview / Click to reveal</span>
-              <span class="portrait-hint--touch">Tap to reveal</span>
+              <span class="portrait-hint--pointer">Move cursor to interact / Click to reveal</span>
+              <span class="portrait-hint--touch">Touch to scatter / Tap to reveal</span>
             </p>
           </div>
 
@@ -652,6 +652,7 @@
 
   <!-- SCRIPTS -->
   <script src="script.js"></script>
+  <script src="portrait3d.js"></script>
   <script type="module" src="keyboard3d.js"></script>
 
 </body>
