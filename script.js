@@ -18,9 +18,9 @@
       },
       {
         title: 'Personal Portfolio',
-        description: 'Built from scratch with plain HTML, CSS, JavaScript, and a Vercel serverless Gemini assistant. Features a light/dark theme, interactive ASCII portrait, notes page, and printable resume.',
+        description: 'Built from scratch with HTML, CSS, JavaScript, Three.js, and a Vercel serverless Gemini assistant. Features an interactive 3D mechanical keyboard deck, ASCII portrait, light/dark theme, and printable resume.',
         image: 'projects/portfolio.svg',
-        tags: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+        tags: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'Vercel'],
         github: 'https://github.com/Jaypicntrlio/Jaypi',
         demo: 'https://jaypi.vercel.app'
       }

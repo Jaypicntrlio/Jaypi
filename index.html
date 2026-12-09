@@ -224,6 +224,65 @@
   </div>
 
 
+  <!-- INTERACTIVE 3D MECHANICAL KEYBOARD DECK (keyboard3d.js, Three.js) -->
+  <section id="deck" class="kb-section reveal" aria-labelledby="kbHeading">
+    <div class="container container--wide">
+      <div class="kb-header">
+        <div>
+          <p class="kb-eyebrow">Interactive 3D Deck · Three.js / WebGL</p>
+          <h2 class="kb-title" id="kbHeading">Press a key to explore.</h2>
+        </div>
+        <p class="kb-sub">
+          Click highlighted keycaps to jump to sections, open the AI assistant, or inspect the three transparent
+          artisan diorama keys (<code>1!</code>, <code>2@</code>, <code>3#</code>). Drag to tilt.
+        </p>
+      </div>
+
+      <div class="kb-stage" id="kbStage">
+        <!-- Top HUD bar (Portfolio ZXC camera indicator + controls) -->
+        <div class="kb-hud-top">
+          <div class="kb-cam-badge">
+            <span class="kb-cam-label">CAMERA VIEW</span>
+            <span class="kb-cam-num" id="kbViewNum">01 / 05</span>
+            <span class="kb-cam-sep" aria-hidden="true">·</span>
+            <span class="kb-cam-name" id="kbViewName">Studio Overview</span>
+          </div>
+          <div class="kb-top-actions">
+            <button type="button" class="kb-mini-btn" id="kbReset" aria-label="Reset camera to studio overview">Overview</button>
+            <button type="button" class="kb-mini-btn" id="kbSound" aria-pressed="true" aria-label="Toggle mechanical key sound">SFX: ON</button>
+          </div>
+        </div>
+
+        <!-- Three.js WebGL canvas mounts here -->
+        <div class="kb-canvas-wrap" id="kbCanvasWrap" tabindex="0" role="region"
+          aria-label="Interactive 3D mechanical keyboard. Click keycaps or use camera buttons below to explore."></div>
+
+        <!-- Floating action toast when a key is pressed -->
+        <div class="kb-toast" id="kbActionToast" role="status" aria-live="polite"></div>
+
+        <!-- Bottom camera preset bar (< Prev | Presets | Next >) -->
+        <div class="kb-hud-bottom">
+          <button type="button" class="kb-nav-btn" id="kbPrev" aria-label="Previous camera view">
+            <span aria-hidden="true">‹</span> Prev
+          </button>
+
+          <div class="kb-pills" id="kbPills" role="group" aria-label="Camera presets">
+            <button type="button" class="kb-pill is-active" data-preset="0" aria-pressed="true">Overview</button>
+            <button type="button" class="kb-pill" data-preset="1" aria-pressed="false">1! Dev Desk</button>
+            <button type="button" class="kb-pill" data-preset="2" aria-pressed="false">2@ Clockwork</button>
+            <button type="button" class="kb-pill" data-preset="3" aria-pressed="false">3# Edit Suite</button>
+            <button type="button" class="kb-pill" data-preset="4" aria-pressed="false">Nav Keys</button>
+          </div>
+
+          <button type="button" class="kb-nav-btn" id="kbNext" aria-label="Next camera view">
+            Next <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
   <!-- ABOUT -->
   <section id="about" class="reveal">
     <div class="container">
@@ -593,6 +652,7 @@
 
   <!-- SCRIPTS -->
   <script src="script.js"></script>
+  <script type="module" src="keyboard3d.js"></script>
 
 </body>
 

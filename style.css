@@ -2584,6 +2584,265 @@
     .hero-text > *:nth-child(6) { animation-delay: 0.40s; }
 
     /* ============================================
+       INTERACTIVE 3D MECHANICAL KEYBOARD DECK
+       ============================================ */
+    .kb-section {
+      padding-bottom: calc(var(--section-gap) / 3);
+    }
+
+    .kb-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px 40px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .kb-eyebrow {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .kb-title {
+      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+      font-weight: var(--heading-weight);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .kb-sub {
+      max-width: 46ch;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .kb-sub code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-tint);
+      padding: 2px 6px;
+      border-radius: var(--radius);
+    }
+
+    .kb-stage {
+      position: relative;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: radial-gradient(ellipse at 50% 35%, #1a1b20 0%, #0b0c0e 78%);
+      overflow: hidden;
+    }
+
+    [data-theme="light"] .kb-stage {
+      background: radial-gradient(ellipse at 50% 35%, #ece7dc 0%, #dcd5c7 85%);
+    }
+
+    /* Corner L-brackets matching the hero portrait */
+    .kb-stage::before,
+    .kb-stage::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border: 0 solid var(--accent);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .kb-stage::before {
+      top: 10px;
+      left: 10px;
+      border-top-width: 2px;
+      border-left-width: 2px;
+    }
+
+    .kb-stage::after {
+      bottom: 10px;
+      right: 10px;
+      border-bottom-width: 2px;
+      border-right-width: 2px;
+    }
+
+    .kb-canvas-wrap {
+      width: 100%;
+      height: clamp(360px, 52vw, 560px);
+      display: block;
+      position: relative;
+      outline: none;
+      touch-action: pan-y;
+    }
+
+    .kb-canvas-wrap:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--focus);
+    }
+
+    .kb-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .kb-fallback {
+      padding: 48px 24px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .kb-hud-top {
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      right: 22px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .kb-cam-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(13, 14, 16, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #f2f2f2;
+    }
+
+    .kb-cam-label {
+      color: #82858b;
+      letter-spacing: 0.14em;
+    }
+
+    .kb-cam-num {
+      color: #c9a227;
+      font-weight: 600;
+    }
+
+    .kb-cam-sep {
+      color: #6b6e73;
+    }
+
+    .kb-top-actions {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .kb-mini-btn,
+    .kb-nav-btn,
+    .kb-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d4d7de;
+      background: rgba(13, 14, 16, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .kb-mini-btn:hover,
+    .kb-nav-btn:hover,
+    .kb-pill:hover {
+      border-color: #c9a227;
+      color: #ffffff;
+    }
+
+    .kb-pill.is-active {
+      background: rgba(201, 162, 39, 0.2);
+      border-color: #c9a227;
+      color: #f7d974;
+    }
+
+    .kb-hud-bottom {
+      position: absolute;
+      bottom: 16px;
+      left: 22px;
+      right: 22px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .kb-hud-bottom > * {
+      pointer-events: auto;
+    }
+
+    .kb-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .kb-toast {
+      position: absolute;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      z-index: 4;
+      padding: 6px 14px;
+      background: rgba(201, 162, 39, 0.95);
+      color: #0d0e10;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .kb-toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .kb-pills {
+        display: none;
+      }
+
+      .kb-cam-label {
+        display: none;
+      }
+
+      .kb-hud-top,
+      .kb-hud-bottom {
+        left: 14px;
+        right: 14px;
+      }
+    }
+
+    /* ============================================
        SCROLL REVEAL — sections below hero, then project cards
        Only hidden when JS is running (html.js, set in <head>), so the
        content still shows if the script fails to load.
