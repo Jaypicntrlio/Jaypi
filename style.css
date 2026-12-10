@@ -675,7 +675,7 @@
     /* Real photo on top, hidden until click/Enter reveals it */
     .portrait-photo {
       object-fit: cover;
-      object-position: center 62%;
+      object-position: center 96%;
       opacity: 0;
       transition: opacity 0.55s ease;
       pointer-events: none;

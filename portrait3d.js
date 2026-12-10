@@ -203,9 +203,10 @@
     var imgW = img.naturalWidth || GRID;
     var imgH = img.naturalHeight || GRID;
 
-    // Half-body square viewport: fy=0.24..0.98, centered horizontally at fx=0.53
-    var boxS = imgH * 0.74;
-    var boxX = imgW * 0.53 - boxS * 0.5;
+    // Exact 1:1 square crop matching CSS `object-fit: cover; object-position: center 96%`
+    // (for 3:4 photo, boxS = imgW = 0.75*imgH, boxY = 0.96 * 0.25 * imgH = 0.24 * imgH)
+    var boxS = imgW;
+    var boxX = 0;
     var boxY = imgH * 0.24;
 
     // Draw the full source image onto a temporary canvas so we can sample exact (fx, fy)
@@ -313,11 +314,11 @@
         }
         tone = Math.max(0.05, Math.min(1, tone));
 
-        // Map (u, v) directly to WebGL clip volume (-0.94..+0.94) so the full half-body fits with headroom
+        // Map (u, v) 1:1 to WebGL clip volume (-1..+1) so it aligns pixel-for-pixel with .portrait-photo
         var edgeScatter = Math.pow(1.0 - effMask, 1.35) * 0.10;
         var jitter = 0.0036 + edgeScatter;
-        var x = (u - 0.5) * 1.92 + (rnd2 - 0.5) * jitter * 2.0;
-        var y = (0.5 - v) * 1.92 + (rnd3 - 0.5) * jitter * 2.0;
+        var x = (u - 0.5) * 2.0 + (rnd2 - 0.5) * jitter * 2.0;
+        var y = (0.5 - v) * 2.0 + (rnd3 - 0.5) * jitter * 2.0;
 
         var z = info.zBase + tone * 0.10 + (rnd1 - 0.5) * (0.022 + edgeScatter * 1.4);
 
